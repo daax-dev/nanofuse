@@ -23,7 +23,7 @@ NF_IMAGE_TAG="${NF_IMAGE_TAG:-nanofuse-base:latest}"
 NF_CONFIG="/etc/nanofuse/nanofused.yaml"
 NF_EXEC_KEY="${NF_EXEC_KEY:-${NF_DATA_DIR}/exec_id_ed25519}"
 FIXTURES="${REPO_ROOT}/test/fixtures/debug-kernel"
-GO_VERSION="1.25.0"
+GO_VERSION="1.26.12"
 GOROOT="/usr/local/go"
 # Pin Firecracker by default for reproducible bring-up; set NF_FIRECRACKER_TAG=latest to track upstream.
 NF_FIRECRACKER_TAG="${NF_FIRECRACKER_TAG:-v1.15.1}"
@@ -36,8 +36,8 @@ export HOME="${HOME:-/root}"
 export PATH="${GOROOT}/bin:${HOME}/go/bin:${PATH:-/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin}"
 
 # Pinned SHA256 checksums for the Go toolchain tarball (from go.dev/dl JSON).
-GO_SHA256_amd64="2852af0cb20a13139b3448992e69b868e50ed0f8a1e5940ee1de9e19a123b613"
-GO_SHA256_arm64="05de75d6994a2783699815ee553bd5a9327d8b79991de36e38b66862782f54ae"
+GO_SHA256_amd64="625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f"
+GO_SHA256_arm64="f9d17b1a3568a74cf5ff519f43de64dd6b90460fb0fc875324b3df8aba991428"
 
 log() { echo "[wsl-fc] $*"; }
 die() { echo "[wsl-fc][FAIL] $*" >&2; exit 1; }

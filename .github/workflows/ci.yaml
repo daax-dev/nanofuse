@@ -370,6 +370,9 @@ jobs:
       - name: Validate
         run: mage validate
 
+      - name: Test Vagrant box source
+        run: ruby dev/vagrant/test/box_source_test.rb
+
   # Job 2: Build Firecracker kernel (for image builds)
   build-kernel:
     name: Build Firecracker Kernel

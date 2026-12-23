@@ -64,8 +64,21 @@ elsif APPLE_NESTED_STATUS == "false"
               "Parallels will not expose /dev/kvm, so Firecracker closed-loop testing cannot pass locally."
 end
 
+# Base box. VM_BOX, VM_BOX_URL and VM_BOX_VERSION select another source.
+DEFAULT_BOX = "bento/ubuntu-24.04"
+VM_BOX = ENV["VM_BOX"].to_s.empty? ? DEFAULT_BOX : ENV["VM_BOX"]
+VM_BOX_URL = ENV["VM_BOX_URL"].to_s
+VM_BOX_VERSION = ENV["VM_BOX_VERSION"].to_s
+
+# Newest version of the default box with a libvirt build. Not used with another
+# box, or with a URL: Vagrant rejects a version for a bare .box file.
+LIBVIRT_BOX_VERSION = "202508.03.0"
+PIN_LIBVIRT_BOX = VM_BOX == DEFAULT_BOX && VM_BOX_URL.empty? && VM_BOX_VERSION.empty?
+
 Vagrant.configure("2") do |config|
-  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.box = VM_BOX
+  config.vm.box_url = VM_BOX_URL unless VM_BOX_URL.empty?
+  config.vm.box_version = VM_BOX_VERSION unless VM_BOX_VERSION.empty?
   config.vm.box_check_update = false
   config.vm.hostname = "nanofuse-dev"
   config.vm.boot_timeout = 300
@@ -75,7 +88,8 @@ Vagrant.configure("2") do |config|
     host_ip: "127.0.0.1",
     auto_correct: true
 
-  config.vm.provider "libvirt" do |lv|
+  config.vm.provider "libvirt" do |lv, override|
+    override.vm.box_version = LIBVIRT_BOX_VERSION if PIN_LIBVIRT_BOX
     lv.cpus   = 4
     lv.memory = 4096
     lv.cpu_mode = "host-passthrough"   # nested KVM for Firecracker

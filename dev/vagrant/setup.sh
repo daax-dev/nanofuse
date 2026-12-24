@@ -20,7 +20,7 @@ warn()  { echo -e "${YELLOW}[WARN]${NC}  $*"; }
 error() { echo -e "${RED}[ERROR]${NC} $*" >&2; exit 1; }
 
 # ─── Versions ────────────────────────────────────────────────────────────────
-GO_VERSION="1.25.2"
+GO_VERSION="1.26.12"
 FIRECRACKER_VERSION="1.16.1"
 
 ARCH=$(uname -m)

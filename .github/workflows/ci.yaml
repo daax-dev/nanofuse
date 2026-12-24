@@ -9,7 +9,7 @@ on:
     branches: [main]
 
 env:
-  GO_VERSION: '1.25'
+  GO_VERSION: '1.26'
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
@@ -234,7 +234,7 @@ jobs:
           sudo mage install
           ```
 
-          Requires: Go 1.25+, mage build tool
+          Requires: Go 1.26+, mage build tool
           </details>
 
           ---
@@ -369,6 +369,9 @@ jobs:
 
       - name: Validate
         run: mage validate
+
+      - name: Test Vagrant box source
+        run: ruby dev/vagrant/test/box_source_test.rb
 
   # Job 2: Build Firecracker kernel (for image builds)
   build-kernel:

@@ -10,7 +10,7 @@ On this Apple M2 Max host, Apple Virtualization reports nested virtualization un
 
 With KVM available, the guest includes:
 
-- **Go 1.25.2** + mage build system
+- **Go 1.26.12** + mage build system
 - **Firecracker 1.16.1** + jailer
 - **Docker** (for base image builds)
 - **nanofuse** built from source (CLI + daemon + register-local-image)
@@ -32,6 +32,61 @@ vagrant destroy -f                 # clean slate
 
 Set `NANOFUSE_API_HOST_PORT=<port>` before `vagrant up` to change the host forwarded port. The guest daemon listens on `0.0.0.0:8080` inside the VM.
 
+## Box Source
+
+The default box, `bento/ubuntu-24.04`, is downloaded from HashiCorp's public registry, which is [scheduled to be decommissioned on December 31, 2026](https://www.hashicorp.com/en/blog/hcp-vagrant-deprecation-important-dates-and-migration-guidance). After that, expect `vagrant up` to fail on machines that do not already have the box. These variables select another source:
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `VM_BOX` | `bento/ubuntu-24.04` | Base box name |
+| `VM_BOX_URL` | unset | Where to get the box: a `metadata.json` or `.box` file, as a `file://` or `https://` URL |
+| `VM_BOX_VERSION` | `202508.03.0` for libvirt, otherwise unset (latest) | Box version; leave unset when `VM_BOX_URL` is a `.box` file |
+
+`202508.03.0` is the newest version of the default box with a libvirt build. That default does not apply when you set `VM_BOX_URL` or another `VM_BOX`.
+
+**Save a copy** on a machine that has the box (`vagrant box list` shows the provider and version):
+
+```bash
+vagrant box repackage bento/ubuntu-24.04 libvirt 202508.03.0   # writes ./package.box
+sha256sum package.box
+```
+
+**Use a saved `.box` file:**
+
+```bash
+VM_BOX=local/ubuntu-24.04 VM_BOX_URL=file:///path/to/package.box vagrant up
+```
+
+**Use a `metadata.json`** to have Vagrant check the version and checksum. `name` must equal `VM_BOX`:
+
+```json
+{
+  "name": "local/ubuntu-24.04",
+  "versions": [
+    {
+      "version": "202508.03.0",
+      "providers": [
+        {
+          "name": "libvirt",
+          "architecture": "amd64",
+          "default_architecture": true,
+          "url": "file:///path/to/package.box",
+          "checksum_type": "sha256",
+          "checksum": "<sha256 of package.box>"
+        }
+      ]
+    }
+  ]
+}
+```
+
+```bash
+VM_BOX=local/ubuntu-24.04 VM_BOX_VERSION=202508.03.0 \
+  VM_BOX_URL=file:///path/to/metadata.json vagrant up
+```
+
+Vagrant only reads `VM_BOX_URL` when no installed box matches `VM_BOX`, so give a saved box its own name. Only use boxes from a source you trust.
+
 ## Placement
 
 This is designed to work from two locations:
@@ -44,6 +99,7 @@ nanofuse/
       Vagrantfile    # auto-detects ../../go.mod
       setup.sh
       verify.sh
+      test/
       README.md
       docs/
 ```
@@ -97,7 +153,7 @@ vagrant destroy -f && vagrant up
 
 ## VM Specs
 
-- Ubuntu 24.04 (bento/ubuntu-24.04)
+- Ubuntu 24.04 (`bento/ubuntu-24.04` by default; see [Box Source](#box-source))
 - 4 vCPUs, 4GB RAM
 - KVM host-passthrough for libvirt (nested virtualization)
 - vagrant-libvirt provider on Linux hosts

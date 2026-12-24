@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
+	_ "github.com/duckdb/duckdb-go/v2"
 	"github.com/google/uuid"
-	_ "github.com/marcboeker/go-duckdb"
 
 	"github.com/daax-dev/nanofuse/examples/todo-app/backend/internal/domain"
 )

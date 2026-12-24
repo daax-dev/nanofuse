@@ -2,7 +2,7 @@
 # This creates a complete VM image with backend + frontend + systemd
 
 # Stage 1: Build backend
-FROM golang:1.23-bookworm AS backend-builder
+FROM golang:1.26-bookworm AS backend-builder
 
 WORKDIR /build
 

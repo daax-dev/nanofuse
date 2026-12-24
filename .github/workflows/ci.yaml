@@ -542,3 +542,11 @@ jobs:
         uses: golang/govulncheck-action@b625fbe08f3bccbe446d94fbf87fcc875a4f50ee # v1
         with:
           go-version-input: ${{ env.GO_VERSION }}
+
+      # A separate Go module: ./... above does not include it.
+      - name: Run Go vulnerability check (examples/todo-app)
+        uses: golang/govulncheck-action@b625fbe08f3bccbe446d94fbf87fcc875a4f50ee # v1
+        with:
+          go-version-input: ${{ env.GO_VERSION }}
+          work-dir: examples/todo-app/backend
+          repo-checkout: false

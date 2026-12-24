@@ -228,7 +228,7 @@ The 24-hour stability test validates:
 ## Technology Stack
 
 ### Backend
-- **Language**: Go 1.23
+- **Language**: Go 1.26
 - **Database**: DuckDB (embedded, serverless)
 - **HTTP Framework**: Chi router
 - **Validation**: go-playground/validator

@@ -16,6 +16,21 @@ updates:
       prefix: "deps"
       include: "scope"
 
+  # The todo-app example is a separate Go module
+  - package-ecosystem: "gomod"
+    directory: "/examples/todo-app/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "go"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
   # Docker base image updates
   - package-ecosystem: "docker"
     directory: "/images/base"
